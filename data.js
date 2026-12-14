@@ -9,6 +9,8 @@ function restoreLocks(){kept.clear();MAN.clear();RLK.clear();LOCKS={};
  const t=new Date().toISOString().slice(0,10),o=LS.get('jr.locks',{});
  for(const [wo,v] of Object.entries(o&&typeof o==='object'?o:{})){if(!v||typeof v.d!=='string'||v.d<t)continue;LOCKS[wo]=v;if(v.e)MAN.set(wo,v.e);else kept.add(wo);if(v.r)RLK.add(wo)}}
 restoreLocks();
+document.querySelectorAll('[data-zn]').forEach(e=>{e.textContent=zn(e.dataset.zn)});
+{const o=document.querySelector('#cZone');if(o)o.innerHTML='<option value="Both">'+esc(zn('Stratum'))+' and '+esc(zn('Acorn'))+'</option><option value="Stratum">'+esc(zn('Stratum'))+' only</option><option value="Acorn">'+esc(zn('Acorn'))+' only</option>'}
 function saveLocks(){
  const t=new Date().toISOString().slice(0,10),dOf=new Map(J.map(j=>[j.wo,isoOf(j.day)])),o={},dd=wo=>dOf.get(wo)||(LOCKS[wo]&&LOCKS[wo].d)||'';
  for(const [wo,v] of Object.entries(LOCKS))if(!dOf.has(wo)&&v.d>=t)o[wo]=v;// jobs that aren't in this export keep their lock until their day
@@ -61,7 +63,7 @@ const addDays=(iso,n)=>new Date(Date.parse(iso+'T00:00:00Z')+n*864e5).toISOStrin
 const fmtD=iso=>new Date(iso+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const offOn=(c,k)=>{const d=isoOf(k);return !!d&&!!c&&c.off.some(r=>d>=r.from&&d<=r.to)};
 const avail=(e,k)=>{const c=CR[e];return !!c&&!c.removed&&!offOn(c,k)};
-const zoneOf=j=>/stratum/i.test(j.zone)?'Stratum':/acorn/i.test(j.zone)?'Acorn':(ZMAP[j.zone]||'Either');
+const zoneOf=j=>ZRX.Stratum.test(j.zone)?'Stratum':ZRX.Acorn.test(j.zone)?'Acorn':(ZMAP[j.zone]||'Either');
 const KIT={mewp:false,lv:false,sonar:false};
 const needSonar=j=>/\bsonar\b/i.test(j.note||'');
 const needMEWP=j=>/\bMEWP\b|\bheight\b/i.test(j.note||''),needLV=j=>/\bLV\s*crew/i.test(j.note||''),resched=j=>/re-?schedul/i.test(j.note||'');
@@ -80,7 +82,7 @@ function cant(c,j){
  if(jt==='Internal'){if(c.inst!=='Both'&&c.inst!=='Internal')return'internal installs'}
  else if(jt==='Full'){if(c.inst!=='Both'&&c.inst!=='Full')return'full installs'}
  if(!isLead(j)){const f=j.feed;if(f==='OH'&&c.feed==='UG')return'OH jobs';if(f==='UG'&&c.feed==='OH')return'UG jobs';if(f==='UG/OH'&&c.feed!=='Both')return'UG/OH jobs'}
- const z=zoneOf(j);if(z!=='Either'&&c.zone!=='Both'&&c.zone!==z&&!(z==='Stratum'&&+S.anyZoneUnder>0&&(+j.len||0)<+S.anyZoneUnder))return z+' jobs';
+ const z=zoneOf(j);if(z!=='Either'&&c.zone!=='Both'&&c.zone!==z&&!(z==='Stratum'&&+S.anyZoneUnder>0&&(+j.len||0)<+S.anyZoneUnder))return zn(z)+' jobs';
  return'';
 }
 function parse(book){

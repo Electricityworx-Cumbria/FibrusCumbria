@@ -41,7 +41,7 @@ window.APP={
  notes:()=>Object.assign({},NOTES),
  setCrews(o){CR=sanitizeCrews(o||{});LS.set('jr.crews.v2',CR)},
  setSettings(o){for(const k of Object.keys(DEF))if(!LOCAL_ONLY.includes(k)&&o&&k in o)S[k]=o[k];LS.set('jr.settings',S);fillRules()},
- setZones(o){for(const k of Object.keys(ZMAP))delete ZMAP[k];Object.assign(ZMAP,ZDEF);for(const [k,v] of Object.entries(o||{}))if(['Either','Stratum','Acorn'].includes(v))ZMAP[k]=v;LS.set('jr.zones.v2',ZMAP)},
+ setZones(o){for(const k of Object.keys(ZMAP))delete ZMAP[k];Object.assign(ZMAP,ZDEF);for(const [k,v] of Object.entries(o||{}))if(['Either','Stratum','Acorn'].includes(v))ZMAP[k]=v;LS.set(ZKEY,ZMAP)},
  setNotes(o){NOTES=Object.assign({},o||{});LS.set('jr.notes',NOTES);renderNotesBan();if($('#ndlg').open)renderNotes()},
  refresh(){if(BOOK)rerun();else{renderCrews();renderZones()}},
  toast

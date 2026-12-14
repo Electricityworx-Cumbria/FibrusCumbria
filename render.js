@@ -79,7 +79,7 @@ function renderCrews(){
   '<td><label class="tick"><input type="checkbox" data-k="sonar"'+(c.sonar?' checked':'')+' aria-label="'+esc(e)+' is the sonar crew"></label></td>'+
   '<td><label class="tick"><input type="checkbox" data-k="lv"'+(c.lv?' checked':'')+' aria-label="'+esc(e)+' is an LV crew"></label></td>'+
   (SOLO?'<td><label class="tick"><input type="checkbox" data-k="solo"'+(c.solo?' checked':'')+' aria-label="'+esc(e)+' is a 1-man crew"></label></td>':'')+
-  '<td><select data-k="zone" aria-label="Zone for '+esc(e)+'">'+opt({Both:'Both',Stratum:'Stratum',Acorn:'Acorn'},c.zone)+'</select></td>'+
+  '<td><select data-k="zone" aria-label="Zone for '+esc(e)+'">'+opt({Both:'Both',Stratum:zn('Stratum'),Acorn:zn('Acorn')},c.zone)+'</select></td>'+
   '<td><input type="number" min="0" max="20" data-min value="'+esc(c.min??'')+'" placeholder="'+(Number(S.fillW)?Number(S.fillTo)||'':'')+'" aria-label="Min jobs for '+esc(e)+'"></td>'+
   '<td><input type="number" min="0" max="20" data-max value="'+esc(c.max)+'" placeholder="'+(p?Math.max(S.maxJobs,p.oc[e]||0):S.maxJobs)+'" aria-label="Max jobs for '+esc(e)+'"></td>';
   if(p)h+='<td><label class="tick"><input type="checkbox" data-off'+(isOff?' checked':'')+' aria-label="'+esc(e)+' off on '+esc(dl)+'"></label></td>';
@@ -89,10 +89,10 @@ function renderCrews(){
 }
 const goneRow=(g,cols)=>'<tr><td colspan="'+cols+'" class="sm mute">Removed: '+g.map(n=>esc(n)+' <button class="ebtn" data-restore="'+esc(n)+'">Restore</button>').join(' ')+'</td></tr>';
 function renderZones(){
- const vals=new Set(Object.keys(ZMAP));J.forEach(j=>{if(j.zone&&!/stratum|acorn/i.test(j.zone))vals.add(j.zone)});
+ const vals=new Set(Object.keys(ZMAP));J.forEach(j=>{if(j.zone&&!ZRX.Stratum.test(j.zone)&&!ZRX.Acorn.test(j.zone))vals.add(j.zone)});
  const box=$('#zmap');
  if(!vals.size){box.innerHTML='<span class="sm mute">Load an export to see its zones.</span>';return}
- box.innerHTML=[...vals].sort().map(v=>'<label>'+esc(v)+' <select data-zone="'+esc(v)+'">'+opt({Either:'Not set (any crew)',Stratum:'Stratum',Acorn:'Acorn'},ZMAP[v]||'Either')+'</select></label>').join('');
+ box.innerHTML=[...vals].sort().map(v=>'<label>'+esc(v)+' <select data-zone="'+esc(v)+'">'+opt({Either:'Not set (any crew)',Stratum:zn('Stratum'),Acorn:zn('Acorn')},ZMAP[v]||'Either')+'</select></label>').join('');
 }
 function renderDays(){
  const d=$('#days');d.hidden=DAYS.length<2;

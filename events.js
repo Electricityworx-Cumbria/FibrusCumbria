@@ -109,7 +109,7 @@ function crewRows(e){
  const sc=sched(PL,e,arr);
  return{old,arr,km:sc.km,ord:sc.rows.map(r=>r[0]),at:new Map(sc.rows.map(r=>[r[0],r[1]])),sc};
 }
-const zoneTxt=j=>{const z=zoneOf(j);return j.zone&&j.zone!==z&&z!=='Either'?j.zone+' ('+z+')':(j.zone||'')};
+const zoneTxt=j=>{const z=zoneOf(j);return j.zone&&j.zone!==zn(z)&&z!=='Either'?j.zone+' ('+zn(z)+')':(j.zone||'')};
 const typeTxt=j=>j.jtype||(isSvc(j)?'Service Call':isAdd(j)?'Add-On':'');
 function renderCrewBox(){
  const b=$('#crewBox'),e=M.sel;if(!e||!PL){b.hidden=true;return}

@@ -7,7 +7,11 @@ const LS={get(k,d){try{const v=localStorage.getItem(LSP+k);return v?JSON.parse(v
 const DEF={ttOn:true,ttCap:2400,maxJobs:6,minJobs:3,fillTo:4,fillW:40,idleOK:false,moveKm:10,planMode:'fewest',addMin:30,svcMin:45,instMin:90,instMinS:120,instUpTo:100,stepM:100,stepMin:30,speed:55,start:'08:00',finish:'17:30',maxDrive:95,anyZoneUnder:75,ppFirst:true,tv:2,road:1.3,keepLeadIn:true,maxMetres:'',longM:150,longMode:'prefer',directW:2};
 const S=Object.assign({},DEF,LS.get('jr.settings',{}));
 const ZDEF=RG.zones||{Green:'Acorn',White:'Stratum',Grey:'Stratum'};
-const ZMAP=Object.assign({},ZDEF,LS.get('jr.zones.v2',{}));
+// What each zone is called here: NI calls them Acorn and Stratum; another region can name them its own way (RG.zoneNames)
+const ZN=Object.assign({Acorn:'Acorn',Stratum:'Stratum'},RG.zoneNames||{}),zn=z=>ZN[z]||z;
+const ZRX={Stratum:new RegExp('stratum|'+ZN.Stratum,'i'),Acorn:new RegExp('acorn|'+ZN.Acorn,'i')};
+const ZKEY=RG.zonesKey||'jr.zones.v2';// a region that changes its zone colours uses a new key, so old saved choices don't override them
+const ZMAP=Object.assign({},ZDEF,LS.get(ZKEY,{}));
 const newCrew=(name,o={})=>Object.assign({name,type:'Direct',feed:'Both',zone:'Both',strong:false,inst:'Both',svc:true,mewp:false,lv:false,extra:false,even:false,sonar:false,solo:false,maxDrop:'',noDrive:false,fin:'',wot:'Both',min:'',max:'',pc:'',pcErr:false,start:null,off:[],removed:false},o);
 function sanitizeCrews(o){const out={};for(const [n,c] of Object.entries(o||{}))if(n&&c&&typeof c==='object')out[n]=newCrew(n,{type:c.type==='Contractor'?'Contractor':'Direct',feed:['Both','OH','UG'].includes(c.feed)?c.feed:'Both',zone:['Both','Stratum','Acorn'].includes(c.zone)?c.zone:'Both',strong:!!c.strong,
  inst:['Both','Full','Internal'].includes(c.inst)?c.inst:(c.int===false?'Full':'Both'),svc:c.svc!==false,mewp:!!c.mewp,lv:!!c.lv,extra:!!(c.extra||c.addon),even:!!c.even,sonar:!!c.sonar,solo:!!c.solo,maxDrop:c.maxDrop===''||c.maxDrop==null?'':Math.max(0,Number(c.maxDrop)||0)||'',noDrive:!!c.noDrive,fin:/^\d{1,2}:\d{2}$/.test(c.fin||'')?c.fin:'',wot:['Both','Main','Add','None'].includes(c.wot)?c.wot:'Both',min:c.min===''||c.min==null?'':Number(c.min)||0,max:c.max===''||c.max==null?'':Number(c.max)||0,pc:String(c.pc||'').slice(0,10),pcErr:!!c.pcErr,
@@ -18,7 +22,7 @@ if(!CR){CR={};for(const [n,o] of Object.entries(LS.get('jr.engineers',{}))){cons
 for(const n in CR){const o=CR[n];CR[n]=newCrew(n,Object.assign({inst:o.int===false?'Full':'Both'},o));delete CR[n].int}
 const stamp=()=>LS.set('jr.savedAt',new Date().toISOString());
 const teamPush=k=>{try{if(window.TEAM&&typeof window.TEAM.changed==='function')window.TEAM.changed(k)}catch(e){}};
-const saveCR=()=>{LS.set('jr.crews.v2',CR);stamp();teamPush('crews')},saveS=()=>{LS.set('jr.settings',S);stamp();teamPush('settings')},saveZ=()=>{LS.set('jr.zones.v2',ZMAP);stamp();teamPush('zones')};
+const saveCR=()=>{LS.set('jr.crews.v2',CR);stamp();teamPush('crews')},saveS=()=>{LS.set('jr.settings',S);stamp();teamPush('settings')},saveZ=()=>{LS.set(ZKEY,ZMAP);stamp();teamPush('zones')};
 if((LS.get('jr.settings',{})||{}).tv!==2){Object.assign(S,{addMin:30,svcMin:45,instMin:90,instMinS:120,instUpTo:100,stepM:100,stepMin:30,speed:55,start:'08:00',finish:'17:30',maxDrive:95,anyZoneUnder:75,ppFirst:true,keepLeadIn:false,tv:2});delete S.dayH;LS.set('jr.settings',S)}
 let toastT;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2800)}

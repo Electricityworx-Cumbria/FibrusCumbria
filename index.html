@@ -180,8 +180,8 @@
     <label>Add-on, internal install or P&amp;P (minutes) <input type="number" id="sAddMin" min="0" step="5"></label>
     <label>Service call (minutes) <input type="number" id="sSvcMin" min="0" step="5"></label>
     <label>Install up to this length (m) <input type="number" id="sUpTo" min="0" step="10"></label>
-    <label>Green (Acorn) install takes (minutes) <input type="number" id="sInstMin" min="0" step="5"></label>
-    <label>White/Grey (Stratum) install takes (minutes) <input type="number" id="sInstMinS" min="0" step="5"></label>
+    <label>Green (<span data-zn="Acorn">Acorn</span>) install takes (minutes) <input type="number" id="sInstMin" min="0" step="5"></label>
+    <label>White/Grey (<span data-zn="Stratum">Stratum</span>) install takes (minutes) <input type="number" id="sInstMinS" min="0" step="5"></label>
     <label>Then add (minutes) <input type="number" id="sStepMin" min="0" step="5"></label>
     <label>for every further (m), or part of it <input type="number" id="sStepM" min="1" step="10"></label>
     <label>Average driving speed (km/h) <input type="number" id="sSpeed" min="10" max="120" step="5"></label>
@@ -203,7 +203,7 @@
     <label>Stop at this many lookups a day <input type="number" id="ttCap" min="0" step="100"></label>
     <p class="sm mute" id="ttStat" style="grid-column:1/-1;margin:0"></p>
    </div>
-   <div class="zm"><h3 style="width:100%">Zones</h3><p class="sm mute" style="width:100%;margin:0">The export's Zone column uses colours. Green is Acorn, and White and Grey are Stratum. Change these if that ever changes.</p><div id="zmap" class="zm"></div></div>
+   <div class="zm"><h3 style="width:100%">Zones</h3><p class="sm mute" style="width:100%;margin:0">The export's Zone column uses colours. Green is <span data-zn="Acorn">Acorn</span>, and White and Grey are <span data-zn="Stratum">Stratum</span>. Change these if that ever changes.</p><div id="zmap" class="zm"></div></div>
    <p class="sm mute" style="margin-top:14px">A crew's own "Max jobs" is a firm limit. The general limit only stops anyone being given more than they already have. Driving is counted as a round trip from where each crew starts. If you haven't set a start, the tool uses the job nearest the middle of their patch that day. With TomTom switched on, distances between nearby jobs are real road distances. Anything TomTom hasn't measured is estimated as a straight line (going round the loughs) × the road figure above.</p>
   </details>
  </div>

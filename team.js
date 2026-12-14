@@ -30,6 +30,8 @@ const me = () => (T.user && T.user.email || '').toLowerCase();
 const firstName = e => { const n = String(e || '').split('@')[0].split(/[._-]/)[0]; return n ? n[0].toUpperCase() + n.slice(1) : 'someone'; };
 const key = name => encodeURIComponent(name);
 const ref = (...p) => T.fb.doc(T.db, 'teams', TEAM_ID, ...p);
+// a region that renamed its zones keeps its zone colours in a fresh document, so old shared choices don't come back
+const docOf = k => (k === 'zones' && window.REGION && REGION.zonesDoc) ? REGION.zonesDoc : k;
 const isOwner = () => !!T.team && T.team.owner === me();
 const toast = m => { try { window.APP && window.APP.toast(m); } catch (e) {} };
 const when = d => d ? d.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
@@ -233,7 +235,7 @@ function startSync() {
     paint();
   }, onErr));
   T.unsub.push(f.onSnapshot(f.collection(T.db, 'teams', TEAM_ID, 'crews'), onCrews, onErr));
-  for (const k of ['settings', 'zones', 'notes', 'people', 'ttro', 'permit', 'bwdone']) T.unsub.push(f.onSnapshot(ref('shared', k), s => onShared(k, s), onErr));
+  for (const k of ['settings', 'zones', 'notes', 'people', 'ttro', 'permit', 'bwdone']) T.unsub.push(f.onSnapshot(ref('shared', docOf(k)), s => onShared(k, s), onErr));
 }
 
 function onCrews(snap) {
@@ -306,7 +308,7 @@ async function push(kind) {
     for (const k of Object.keys(prev)) if (!(k in local)) ticks[k] = f.deleteField();
     await f.setDoc(ref('shared', 'notes'), { ticks, by, at: f.serverTimestamp() }, { merge: true });
   } else {
-    await f.setDoc(ref('shared', kind), { data: clean(local), by, at: f.serverTimestamp() });
+    await f.setDoc(ref('shared', docOf(kind)), { data: clean(local), by, at: f.serverTimestamp() });
   }
 }
 

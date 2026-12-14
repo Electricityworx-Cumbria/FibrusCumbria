@@ -10,8 +10,11 @@ const REGION = {
   // England and Wales bank holidays (gov.uk)
   bh: ['2026-01-01', '2026-04-03', '2026-04-06', '2026-05-04', '2026-05-25', '2026-08-31', '2026-12-25', '2026-12-28',
     '2027-01-01', '2027-03-26', '2027-03-29', '2027-05-03', '2027-05-31', '2027-08-30', '2027-12-27', '2027-12-28'],
-  // No zone rules to start with: any crew can take any zone colour. Change them under Rules.
-  zones: { Green: 'Either', White: 'Either', Grey: 'Either' },
+  // Cumbria's zones: White and Grey are Daffodil, Green is Hazel. (Inside the tool these are the same two zones NI
+  // calls Stratum and Acorn, so every rule works the same; only the names differ.)
+  zones: { Green: 'Acorn', White: 'Stratum', Grey: 'Stratum' },
+  zoneNames: { Stratum: 'Daffodil', Acorn: 'Hazel' },
+  zonesKey: 'jr.zones.v3', zonesDoc: 'zones-v3',  // fresh place to keep them, so the old "any crew" choices don't override
   // Towns for the maps: name, latitude, longitude, size (1 = biggest)
   towns: [
     ['Carlisle', 54.892, -2.932, 1], ['Barrow-in-Furness', 54.111, -3.227, 1], ['Kendal', 54.328, -2.746, 1], ['Workington', 54.643, -3.544, 1], ['Whitehaven', 54.549, -3.587, 1], ['Penrith', 54.664, -2.752, 1],
